@@ -1,12 +1,211 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vishva Sharma</title>
-<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;color:#1f2328;line-height:1.6}a{color:#0b57d0}</style>
-</head>
-<body>
-<h1>Vishva Sharma</h1>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vishva Sharma — Builder &amp; Operator</title>
+    <meta name="claude:search" content="A password-protected personal CV showcase website. Visitors enter a password to unlock a portrait hero, experience, education, a travel video and contact section. Olive green, lime and yellow palette with bold serif display type. Also called a private resume site or portfolio page." />
+    <meta name="description" content="Vishva Sharma — Builder, operator and co-founder of ParkSmart." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <meta property="og:title" content="Vishva Sharma — Builder &amp; Operator" />
+    <meta property="og:description" content="Private site. Ask Vishva for the password." />
+    <link rel="stylesheet" crossorigin href="./assets/index-CzZRVAp8.css" />
+    <style>
+      /* Password gate. Site content ships AES-GCM encrypted (PBKDF2-SHA256, 600k rounds)
+         in assets/site.enc.json and is only decrypted in the browser with the right password. */
+      #gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:#f3f0dd;color:#18200c;font-family:"DM Sans",system-ui,sans-serif}
+      #gate[hidden]{display:none}
+      .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+      .g-card{position:relative;width:min(440px,100%);background:#24380f;color:#f3f0dd;border-radius:28px;padding:clamp(28px,6vw,44px);overflow:hidden;box-shadow:0 30px 80px -30px rgba(24,32,12,.55)}
+      .g-card::before{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;background:#f5e94b;opacity:.9}
+      .g-card::after{content:"";position:absolute;right:-120px;top:-120px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(245,233,75,.35)}
+      .g-in{position:relative;z-index:1}
+      .g-mono{font-family:"DM Serif Display",Georgia,serif;font-size:28px;line-height:1}
+      .g-mono b{color:#f5e94b;font-weight:400}
+      .g-label{margin:36px 0 0;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#f5e94b}
+      .g-title{margin:14px 0 0;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(34px,8vw,44px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+      .g-title i{color:#f5e94b}
+      .g-copy{margin:14px 0 0;font-size:15px;line-height:1.55;color:rgba(243,240,221,.78)}
+      .g-form{margin-top:28px;display:grid;gap:12px}
+      .g-field{position:relative}
+      .g-form input{width:100%;height:52px;border-radius:999px;border:1px solid rgba(243,240,221,.25);background:rgba(24,32,12,.45);color:#f3f0dd;font:16px "DM Sans",system-ui,sans-serif;padding:0 92px 0 22px;outline:none;transition:border-color .15s}
+      .g-form input::placeholder{color:rgba(243,240,221,.45)}
+      .g-form input:focus{border-color:#f5e94b}
+      .g-form input[aria-invalid=true]{border-color:#ff8a6a}
+      .g-show{position:absolute;right:8px;top:8px;height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:rgba(243,240,221,.75);font:700 11px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+      .g-show:hover{color:#f5e94b}
+      .g-btn{height:52px;border:0;border-radius:999px;background:#f5e94b;color:#18200c;font:700 12px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .18s,background-color .18s}
+      .g-btn:hover{background:#fff;transform:translateY(-2px)}
+      .g-btn:disabled{opacity:.7;cursor:progress;transform:none}
+      .g-btn:focus-visible,.g-show:focus-visible{outline:2px solid #f5e94b;outline-offset:3px}
+      .g-msg{min-height:20px;margin:2px 0 0;font-size:13px;color:#ffb39f}
+      .g-foot{margin-top:18px;font-size:13px;color:rgba(243,240,221,.6)}
+      .g-foot a{color:#f3f0dd;text-underline-offset:3px}
+      @keyframes g-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+      .shake{animation:g-shake .35s}
+      @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    </style>
+  </head>
+  <body>
+    <div id="gate">
+      <div class="g-card">
+        <div class="g-in">
+          <div class="g-mono">VS<b>.</b></div>
+          <p class="g-label">Private site</p>
+          <h1 class="g-title">Vishva <i>Sharma.</i></h1>
+          <p class="g-copy">This site is password protected. Enter the password you were given to continue.</p>
+          <form class="g-form" id="g-form" autocomplete="off" novalidate>
+            <div class="g-field">
+              <label for="g-pw" class="sr-only">Password</label>
+              <input id="g-pw" type="password" placeholder="Password" autocomplete="current-password" required aria-describedby="g-msg" />
+              <button type="button" class="g-show" id="g-show" aria-controls="g-pw" aria-pressed="false">Show</button>
+            </div>
+            <button class="g-btn" id="g-btn" type="submit">Unlock</button>
+            <p class="g-msg" id="g-msg" role="alert"></p>
+          </form>
+          <p class="g-foot">Don’t have it? Ask on <a href="https://linkedin.com/in/vishvasharma" target="_blank" rel="noreferrer">LinkedIn</a>.</p>
+        </div>
+      </div>
+    </div>
+    <div id="root"></div>
+
+    <script>
+      {
+        const KEY = "vs-site-key";
+        const gate = document.getElementById("gate");
+        const form = document.getElementById("g-form");
+        const pw = document.getElementById("g-pw");
+        const btn = document.getElementById("g-btn");
+        const msg = document.getElementById("g-msg");
+        const show = document.getElementById("g-show");
+        const b64 = (s) => Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0));
+        const toB64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+        let payload = null;
+
+        const store = {
+          get() { try { return sessionStorage.getItem(KEY); } catch { return null; } },
+          set(v) { try { sessionStorage.setItem(KEY, v); } catch {} },
+          clear() { try { sessionStorage.removeItem(KEY); } catch {} },
+        };
+
+        async function loadPayload() {
+          if (!payload) {
+            const r = await fetch("./assets/site.enc.json", { cache: "no-store" });
+            if (!r.ok) throw new Error("fetch");
+            payload = await r.json();
+          }
+          return payload;
+        }
+
+        async function deriveKey(password, p) {
+          const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+          return crypto.subtle.deriveKey(
+            { name: "PBKDF2", salt: b64(p.salt), iterations: p.iter, hash: "SHA-256" },
+            base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        }
+
+        async function decrypt(key, p) {
+          const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(p.iv) }, key, b64(p.ct));
+          return new TextDecoder().decode(plain);
+        }
+
+        function run(code) {
+          let blocked = false;
+          const onViolation = () => { blocked = true; };
+          document.addEventListener("securitypolicyviolation", onViolation, { once: true });
+          const s = document.createElement("script");
+          s.type = "module";
+          s.textContent = code;
+          document.body.appendChild(s);
+          gate.hidden = true;
+          setTimeout(() => {
+            document.removeEventListener("securitypolicyviolation", onViolation);
+            if (blocked && !document.getElementById("root").childElementCount) {
+              const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+              import(url).catch(() => {
+                gate.hidden = false;
+                msg.textContent = "The site couldn’t start in this browser. Try another browser.";
+              });
+            }
+          }, 400);
+        }
+
+        async function unlockWithKey(key, p) {
+          const code = await decrypt(key, p);
+          run(code);
+          return code;
+        }
+
+        async function tryRemembered() {
+          const saved = store.get();
+          if (!saved) return false;
+          try {
+            const p = await loadPayload();
+            const key = await crypto.subtle.importKey("raw", b64(saved), { name: "AES-GCM" }, false, ["decrypt"]);
+            await unlockWithKey(key, p);
+            return true;
+          } catch {
+            store.clear();
+            return false;
+          }
+        }
+
+        show.addEventListener("click", () => {
+          const visible = pw.type === "text";
+          pw.type = visible ? "password" : "text";
+          show.textContent = visible ? "Show" : "Hide";
+          show.setAttribute("aria-pressed", String(!visible));
+          pw.focus();
+        });
+
+        pw.addEventListener("input", () => {
+          pw.removeAttribute("aria-invalid");
+          msg.textContent = "";
+        });
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!pw.value) {
+            msg.textContent = "Enter the password.";
+            pw.focus();
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = "Unlocking…";
+          msg.textContent = "";
+          try {
+            const p = await loadPayload();
+            const key = await deriveKey(pw.value, p);
+            let ok = true;
+            try { await unlockWithKey(key, p); } catch { ok = false; }
+            if (ok) {
+              pw.value = "";
+              return;
+            }
+            pw.setAttribute("aria-invalid", "true");
+            msg.textContent = "That password isn’t right. Try again.";
+            const card = document.querySelector(".g-card");
+            card.classList.remove("shake");
+            void card.offsetWidth;
+            card.classList.add("shake");
+            pw.select();
+          } catch {
+            msg.textContent = "Couldn’t load the site. Check your connection and try again.";
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Unlock";
+          }
+        });
+
+        if (!window.crypto || !crypto.subtle) {
+          msg.textContent = "This browser can’t unlock the site. Try an up-to-date browser.";
+          btn.disabled = true;
+        } else {
+          store.clear();
+          pw.focus();
+        }
+      }
+    </script>
+  </body>
 </html>
